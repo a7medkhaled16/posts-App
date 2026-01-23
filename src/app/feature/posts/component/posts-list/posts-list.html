@@ -5,7 +5,7 @@ placeholder="Search Posts">
 
 <div class="max-w-xl mx-auto">
 
-     @for (post of postList | searchPipe:searchTerm; track $index) {
+     @for (post of postList | searchPipe:searchTerm; track post.id) {
     <app-post [post]="post" />
  } @empty {
     <p class="text-blue-400 font-bold text-4xl text-center mt-4">Loading... </p>

@@ -1,4 +1,4 @@
-export interface Post {
+export interface mainPost {
   posts: post[]
   total: number
   skip: number

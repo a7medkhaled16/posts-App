@@ -47,6 +47,18 @@ back</button>
     </div>
 </div>
 
+ 
+
+
+<div class="min-h-screen bg-gray-50 py-8 px-4">
+      <div class="max-w-3xl mx-auto">
+        <h1 class="text-3xl font-bold text-gray-900 mb-8">Comments</h1>
+        @for (comment of allcomment; track $index) {
+            <app-comment [comment]="comment" />
+        }
+        
+      </div>
+    </div>
 
 
 

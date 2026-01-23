@@ -3,6 +3,8 @@ import { Postservice } from '../../service/postservice';
 import { Post } from "../post/post";
 import { FormsModule } from '@angular/forms';
 import { SearchPipePipe } from '../../../../core/pipes/search-pipe-pipe';
+import { post } from '../../models/postModel';
+import { Subscription } from 'rxjs';
 
 
 @Component({
@@ -13,8 +15,9 @@ import { SearchPipePipe } from '../../../../core/pipes/search-pipe-pipe';
 })
 export class PostsList {
 
-  postList: any = []
+  postList: post[] = []
   searchTerm:string=''
+  cancelSubscription : Subscription = new Subscription()
 
   private postservice = inject(Postservice)
   private cdr = inject(ChangeDetectorRef)
@@ -22,7 +25,7 @@ export class PostsList {
   getallposts(){
     this.postservice.getallPosts().subscribe({
       next:(res)=>{
-        this.postList=res.posts
+        this.cancelSubscription=this.postList=res.posts
         console.log('listtt',this.postList);
         this.cdr.detectChanges()
       },
@@ -32,9 +35,13 @@ export class PostsList {
     })
   }
 
-  ngOnInit(){
+  ngOnInit():void{
   this.getallposts()
   
+  }
+
+  ngOnDestroy():void{
+    this.cancelSubscription.unsubscribe()
   }
 
 }

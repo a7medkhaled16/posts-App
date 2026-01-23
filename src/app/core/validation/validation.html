@@ -1,0 +1,13 @@
+ @if(controls?.errors&&controls?.touched){  
+<div class="bg-red-100 border border-red-700 p-3 rounded my-2">
+            <ul class="">
+                @if(controls?.getError('required')){
+                    <li>Input is required</li>
+                }
+                @if(controls?.getError('minlength')){
+                    <li>must be at least 10 character</li>
+                }
+ 
+            </ul>
+        </div>
+    }

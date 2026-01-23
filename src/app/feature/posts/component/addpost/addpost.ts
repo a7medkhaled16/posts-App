@@ -2,10 +2,11 @@ import { Component, inject } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Postservice } from '../../service/postservice';
 import { Router } from '@angular/router';
+import { Validation } from "../../../../core/validation/validation";
 
 @Component({
   selector: 'app-addpost',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, Validation],
   templateUrl: './addpost.html',
   styleUrl: './addpost.css',
 })
@@ -22,8 +23,8 @@ export class Addpost {
 
   formInit(){
     this.postform=this.fb.group({
-    title: ['',[Validators.required,Validators.minLength(3)]],
-    body: ['',[Validators.required]],
+    title: ['',[Validators.required,Validators.minLength(10)]],
+    body: ['',[Validators.required,Validators.minLength(10)]],
     })
   }
 
