@@ -23,9 +23,9 @@ export class PostsList {
   private cdr = inject(ChangeDetectorRef)
 
   getallposts(){
-    this.postservice.getallPosts().subscribe({
+    this.cancelSubscription = this.postservice.getallPosts().subscribe({
       next:(res)=>{
-        this.cancelSubscription=this.postList=res.posts
+       this.postList=res.posts
         console.log('listtt',this.postList);
         this.cdr.detectChanges()
       },

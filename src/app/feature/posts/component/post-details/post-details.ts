@@ -36,9 +36,9 @@ this.activatedRoute.paramMap.subscribe({
 }
 
 getpostDetails(id:string|null){
-this.postservice.getproductdetails(id).subscribe({
+this.cancelSubscription = this.postservice.getproductdetails(id).subscribe({
   next:(res)=>{
-   this.cancelSubscription = this.postdetails=res
+    this.postdetails=res
     console.log(res);
         this.cdr.detectChanges()
 
@@ -56,6 +56,7 @@ getcomments(){
     next:(res)=>{
       this.allcomment=res.comments
       console.log('comments' ,res);
+        this.cdr.detectChanges()
     }
   })
 }
